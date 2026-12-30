@@ -1,0 +1,8 @@
+{
+  "name": "skywatch-jetmark-feed",
+  "displayName": "SkyWatch JetMark Feed",
+  "version": "1.0.0",
+  "description": "Keep SkyWatch's JetMark subscription feed fresh in the cloud: fetch /v1/flights, validate, commit jetmark.json (for computers that are off).",
+  "author": {"name": "SkyWatch"},
+  "keywords": ["skywatch", "jetmark", "feed", "schedule", "cloud"]
+}
