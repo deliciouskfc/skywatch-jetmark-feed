@@ -21,15 +21,15 @@ https://raw.githubusercontent.com/deliciouskfc/skywatch-jetmark-feed/main/jetmar
 
 ## 谁在更新它
 
-- **现在**：电脑上的 `jetmark-connector\jetmark_realtime.py` 每次成功同步（发布最多每 10 分钟一次）
-  会通过 GitHub API 更新本仓库的 `jetmark.json`。手机读取这个文件不需要电脑在线。
-- **可选的云端更新（未启用）**：`update_feed.py` 已在本仓库；把
-  `jetmark-connector\github_feed\.github\workflows\update-feed.yml` 加进来、设置本仓库的
-  Actions Secret `JETMARK_TOKEN` 后，GitHub Actions 会每 20 分钟在云上生成新的 `jetmark.json`，
-  那时连电脑都不用开。目前自动上传 workflow 文件失败：本机 `gh` 登录的 OAuth token 只有
-  `gist, read:org, repo` 权限，缺 `workflow` scope（需要 `gh auth refresh -s workflow`）。
-- JetMark 登录 token 只应放在仓库 Settings → Secrets → Actions（`JETMARK_TOKEN`），不在文件里。
-  token 失效后需要重新从电脑微信更新这个 secret 或把 `workflow` 权限补上。
+- **GitHub Actions（云端，已启用）**：`.github/workflows/update-feed.yml` 每天北京时间 06:00–23:40
+  每 20 分钟在 ubuntu runner 上跑 `update_feed.py`；先校验（日期/行数/大小/错误为 0）才提交，失败保留旧文件。
+  电脑关机也会继续。Secret `JETMARK_TOKEN` 于 22:41 设置；首次成功 run 52773536381（22:51）：
+  12-30/12-31，8,588 行，2,044,705 字节，commit `d0d173b`。
+- 电脑上的 `jetmark_realtime.py` 现在只做本地实时 SQLite（`--publish-repo` 默认空，不推 feed），
+  避免和 Actions 抢 push；如确要本机推送需显式传 `--publish-repo deliciouskfc/skywatch-jetmark-feed`。
+- JetMark 登录 token 只放在仓库 Settings → Secrets → Actions（`JETMARK_TOKEN`），不在文件里。
+  token 失效（401/403）时 workflow 失败，需要电脑重新打开 JetMark 并用
+  `tools/extract_jetmark_token.py` 取新 token 后再 `gh secret set`。
 
 ## 字段
 
