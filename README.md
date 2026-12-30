@@ -21,13 +21,15 @@ https://raw.githubusercontent.com/deliciouskfc/skywatch-jetmark-feed/main/jetmar
 
 ## 谁在更新它
 
-- `.github/workflows/update-feed.yml`：每 20 分钟一次 + 可手动触发。
-  在 GitHub Actions 的 ubuntu runner 上运行 `update_feed.py`，读取仓库 Secret `JETMARK_TOKEN`
-  调 JetMark API，生成 `jetmark.json`，内容变了才提交。
-- JetMark 登录 token 只存在仓库 Settings → Secrets → Actions（`JETMARK_TOKEN`），
-  不在文件里。token 失效后 workflow 会失败，需要重新从电脑微信更新这个 secret。
-- 电脑上的 `jetmark-connector\jetmark_realtime.py`（开启时）也会把订阅文件推到本仓库；两条路
-  任一条都能让手机拿到新快照，内容相同不会重复提交。
+- **现在**：电脑上的 `jetmark-connector\jetmark_realtime.py` 每次成功同步（发布最多每 10 分钟一次）
+  会通过 GitHub API 更新本仓库的 `jetmark.json`。手机读取这个文件不需要电脑在线。
+- **可选的云端更新（未启用）**：`update_feed.py` 已在本仓库；把
+  `jetmark-connector\github_feed\.github\workflows\update-feed.yml` 加进来、设置本仓库的
+  Actions Secret `JETMARK_TOKEN` 后，GitHub Actions 会每 20 分钟在云上生成新的 `jetmark.json`，
+  那时连电脑都不用开。目前自动上传 workflow 文件失败：本机 `gh` 登录的 OAuth token 只有
+  `gist, read:org, repo` 权限，缺 `workflow` scope（需要 `gh auth refresh -s workflow`）。
+- JetMark 登录 token 只应放在仓库 Settings → Secrets → Actions（`JETMARK_TOKEN`），不在文件里。
+  token 失效后需要重新从电脑微信更新这个 secret 或把 `workflow` 权限补上。
 
 ## 字段
 
