@@ -1,9 +1,9 @@
-﻿{
-    "version":  "1.9.1",
-    "notes":  "应用内更新：每日同步 → 飞见更新 → 检查更新。发现新版本后点“下载更新”，下载完成调系统安装器覆盖安装（同签名，数据保留）。",
-    "apk":  "https://raw.githubusercontent.com/deliciouskfc/skywatch-jetmark-feed/main/apk/SkyWatch-1.9.1.apk",
-    "publishedAt":  "2026-12-30T22:26:52+08:00",
-    "sha256":  "d7d5d9646ae1159bdefca5d3b37d5fb3a244eef0af867e6b3003035b71e090a3",
-    "versionCode":  10901,
-    "size":  24921897
+{
+  "version": "1.9.2",
+  "versionCode": 10902,
+  "apk": "https://raw.githubusercontent.com/deliciouskfc/skywatch-jetmark-feed/main/apk/SkyWatch-1.9.2.apk",
+  "size": 24934321,
+  "sha256": "4062e173f41beafc9a6ba5c750090ede4b20fcb94b3688d379ba4b9983e1fb2c",
+  "publishedAt": "2026-12-31T14:10:15+08:00",
+  "notes": "• 看板先显示航班和跑道摘要，点一下展开逐时风况。\n• 搜 737-800 等机型可查全部分类，保留筛选查看全天。\n• 航班详情优先显示机型、机号和本场跑道，彩绘机库更快看到照片。\n• 新版「数据与设置」顶部可直接检查更新。"
 }
